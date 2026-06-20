@@ -72,6 +72,11 @@ get_default_recipe(const torch::ScalarType& sfa_dtype, const torch::ScalarType& 
         return sfb_dtype == torch::kFloat ?
             std::make_tuple(1, 128, 128):   // Legacy format
             std::make_tuple(1,   1, 128);   // 1D1D kernels
+    } else if (arch_major == 12) {
+        DG_HOST_ASSERT(sfb_dtype == torch::kFloat or sfb_dtype == torch::kInt);
+        return sfb_dtype == torch::kFloat ?
+            std::make_tuple(1, 128, 128):   // Legacy format
+            std::make_tuple(1,   1, 128);   // 1D1D kernels
     }
     DG_HOST_UNREACHABLE("Unknown recipe");
 }
